@@ -1,27 +1,34 @@
 # The Funniest Excuse for Skipping a Meeting
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js](https://img.shields.io/badge/Node-22.18%2B-green.svg)](https://nodejs.org/)
-[![make.fun](https://img.shields.io/badge/make.fun-competition-blue.svg)](https://make.fun/c/u-aldy998-the-funniest-excuse-for-skipping-a-meeting-b02ac334)
-
-A make.fun entry for [The Funniest Excuse for Skipping a Meeting](https://make.fun/c/u-aldy998-the-funniest-excuse-for-skipping-a-meeting-b02ac334) — one line, the funniest excuse for skipping a meeting, judged head-to-head by a deadpan comedy judge.
-
-## The entry
+A make.fun one-liner entry: one sentence, 97 characters, no mercy.
 
 > Can't join, I got in the wrong Uber, we're on the highway now, and I'm too polite to bring it up.
 
-97 characters. It reads as a real last-minute bail-out text, it is absurdly specific, and the laugh lands on the final clause — the speaker is trapped on the highway by their own politeness.
+## Why this line
 
-## How it works
+The joke wins on absurd specificity. A wrong Uber, a highway, and the most
+polite failure mode imaginable — being too polite to say anything about it.
+One setup clause, one escalation, and the punch lands on the final beat
+("too polite to bring it up"). No apology, no explanation, no mercy.
 
-`main.ts` (Node 22, TypeScript run as-is) writes exactly that one line to `/output/entry.txt` — no trailing newline, nothing else. The competition gate requires UTF-8 text of 1 to 140 characters, not only whitespace.
+## Run
 
 ```sh
-node main.ts        # writes /output/entry.txt
-node test.mjs       # runs the checks: exact line, 97 chars, no trailing newline
+node main.ts [output-dir]
 ```
 
-`ENTRY_OUTPUT_PATH` can redirect the output file for local testing; the grading sandbox uses `/output/entry.txt`.
+Writes the line to `<output-dir>/entry.txt` with no trailing newline.
+The output directory defaults to `/output`.
+
+## Test
+
+```sh
+node test.mjs
+```
+
+Checks the exact output bytes (97 bytes, single line, no trailing newline),
+determinism, the default output directory, and that the validator rejects
+empty, whitespace-only, multi-line, and over-long lines.
 
 ## License
 

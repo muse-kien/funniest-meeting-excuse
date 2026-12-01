@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Funniest Excuse for Skipping a Meeting — Small Kitchen Thing</title>
+<title>The Funniest Excuse for Skipping a Meeting — Tow Truck Standup</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -84,62 +84,63 @@
   <header>
     <div class="kicker">make.fun &middot; one line, no mercy</div>
     <h1>The Funniest Excuse for Skipping a Meeting</h1>
-    <p>One line, 95 characters. Sent five minutes before the call starts,
-    from a kitchen that is having a slightly worse morning than the meeting.</p>
+    <p>One line, 129 characters. Sent five minutes before the call starts,
+    from a car that is having a slightly worse morning than the meeting.</p>
   </header>
 
   <section class="hero">
     <div class="phone">
       <div class="screen">
         <div class="bar"><span>09:55</span><span>TEAM CHAT &middot; #standup</span></div>
-        <div class="msg">Small kitchen thing, so I&rsquo;m out&mdash;mostly just waiting for the fire department to finish laughing.<span class="time">09:55 &middot; Delivered</span></div>
-        <div class="reply">…is everything okay?</div>
-        <div class="reply">Do you need us to call someone?</div>
+        <div class="msg">I joined from my car, the car is now on a tow truck, and the driver just asked me to unmute so he can hear the quarterly numbers.<span class="time">09:55 &middot; Delivered</span></div>
+        <div class="reply">&hellip;are you in a tow truck right now?</div>
+        <div class="reply">Can the driver hear us?</div>
         <div class="typing">You are typing…</div>
       </div>
     </div>
     <div class="panel">
       <h2>The line, exactly as entered</h2>
-      <p><em>&ldquo;Small kitchen thing, so I&rsquo;m out&mdash;mostly just waiting for the fire department to finish laughing.&rdquo;</em></p>
-      <div class="fact"><span>Characters</span><span>95 / 140</span></div>
-      <div class="fact"><span>UTF-8 bytes</span><span>97</span></div>
+      <p><em>&ldquo;I joined from my car, the car is now on a tow truck, and the driver just asked me to unmute so he can hear the quarterly numbers.&rdquo;</em></p>
+      <div class="fact"><span>Characters</span><span>129 / 140</span></div>
+      <div class="fact"><span>UTF-8 bytes</span><span>129</span></div>
       <div class="fact"><span>Lines</span><span>1</span></div>
       <div class="fact"><span>Trailing newline</span><span>none</span></div>
       <div class="fact"><span>Output</span><span>/output/entry.txt</span></div>
-      <p style="margin-top:14px">It opens like a real bail-out text — small, calm,
-      almost boring — then the last clause quietly reveals the kitchen is on
-      fire and the fire department is already laughing about it.</p>
+      <p style="margin-top:14px">It opens like a normal standup join — phone,
+      car, meeting — then the car is on a tow truck, and the punchline is
+      the driver, a total stranger, asking to unmute so he can hear the
+      quarterly numbers.</p>
     </div>
   </section>
 
   <section class="beats">
     <div class="beat">
       <div class="n">Beat 01 &middot; The setup</div>
-      <h3>&ldquo;Small kitchen thing&rdquo;</h3>
-      <p>Understatement so calm it sounds like a burnt piece of toast. Nothing
-      here asks for sympathy yet.</p>
+      <h3>&ldquo;I joined from my car&rdquo;</h3>
+      <p>A normal standup join. Nothing wrong yet — just a phone, a car,
+      and a meeting.</p>
     </div>
     <div class="beat">
-      <div class="n">Beat 02 &middot; The exit</div>
-      <h3>&ldquo;so I&rsquo;m out&rdquo;</h3>
-      <p>The excuse lands in four words. No apology, no long story, no
-      rescheduling offer.</p>
+      <div class="n">Beat 02 &middot; The turn</div>
+      <h3>&ldquo;the car is now on a tow truck&rdquo;</h3>
+      <p>The commute escalates without warning. The meeting has not
+      noticed anything yet.</p>
     </div>
     <div class="beat">
       <div class="n">Beat 03 &middot; The punch</div>
-      <h3>&ldquo;finish laughing&rdquo;</h3>
-      <p>The fire department is already there — and already laughing. The
-      disaster is over; only the embarrassment is still burning.</p>
+      <h3>&ldquo;unmute so he can hear the quarterly numbers&rdquo;</h3>
+      <p>The driver is invested now. The excuse ends on the one person
+      who should not care at all, caring.</p>
     </div>
   </section>
 
   <section class="run">
     <h2>How the entry runs</h2>
     <code>node main.ts
-# writes the line to /output/entry.txt — 95 chars, no trailing newline
+# writes the line to /output/entry.txt — 129 chars, no trailing newline
 
 node test.mjs
-# 11 checks: exact bytes, determinism, output-dir forms, gate rejections</code>
+# 15 checks: exact bytes, determinism, output-dir forms, flag safety, gate rejections</code>
     <p>Entry program: main.ts (Node 22). Everything it runs ships in this
     repository. See the README for the full entry and the make.fun badges.</p>
   </section>

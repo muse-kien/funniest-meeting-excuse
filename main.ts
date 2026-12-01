@@ -1,58 +1,96 @@
-// The Funniest Excuse for Skipping a Meeting — make.fun one-liner entry.
+// One line out of a meeting, written to entry.txt.
 //
-// The chosen line (design-spec candidate C01) wins on absurd specificity:
-// a wrong Uber, a highway, and the most polite failure mode of all — being
-// too polite to say anything about it. One setup clause, one escalation,
-// and the punch lands on the final beat ("too polite to bring it up"),
-// with no apology and no mercy. 97 characters, one sentence, one line.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// The line below is the whole entry: a text-message excuse, sent five
+// minutes before the call starts, about a small kitchen thing that got
+// slightly out of hand. Nothing else is judged, so this program does one
+// job — write that line, byte for byte, to the output file.
+import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import process from "node:process";
 
-export const MEETING_EXCUSE =
-  "Can't join, I got in the wrong Uber, we're on the highway now, and I'm too polite to bring it up.";
+export const ENTRY_LINE =
+  "Small kitchen thing, so I'm out—mostly just waiting for the fire department to finish laughing.";
 
-export const MAX_ENTRY_CHARS = 140;
+export const GATE_MIN_CHARS = 1;
+export const GATE_MAX_CHARS = 140;
 
-export const DEFAULT_OUTPUT_DIR = "/output";
-
-export function validateExcuse(line: string): string {
+// Returns every problem with a line; an empty list means it passes.
+export function gateProblems(line) {
+  const problems = [];
   if (line.trim().length === 0) {
-    throw new Error("entry line must not be empty or whitespace-only");
+    problems.push("line must not be empty or whitespace-only");
   }
-  if (line.includes("\n") || line.includes("\r")) {
-    throw new Error("entry line must be a single line");
+  if (/[\n\r\u0000-\u001f\u007f\u2028\u2029]/.test(line)) {
+    problems.push("line must be a single line with no control characters");
   }
-  if (line.length > MAX_ENTRY_CHARS) {
-    throw new Error(
-      `entry line must be at most ${MAX_ENTRY_CHARS} characters (got ${line.length})`,
+  const chars = [...line].length;
+  if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
+    problems.push(
+      `line is ${chars} characters, outside the ${GATE_MIN_CHARS}-${GATE_MAX_CHARS} gate`,
     );
   }
-  return line;
+  const bytes = Buffer.byteLength(line, "utf8");
+  if (bytes > GATE_MAX_CHARS) {
+    problems.push(`line is ${bytes} bytes, over the ${GATE_MAX_CHARS}-byte cap`);
+  }
+  return problems;
 }
 
-export function writeExcuse(
-  line: string,
-  outputDir: string = DEFAULT_OUTPUT_DIR,
-): number {
-  const valid = validateExcuse(line);
-  mkdirSync(outputDir, { recursive: true });
-  // No trailing newline: the file must be exactly the line, byte for byte.
-  const target = join(outputDir, "entry.txt");
-  writeFileSync(target, valid, "utf8");
-  // Read-back check: what landed on disk must equal the line exactly,
-  // so a partial write or stray newline can never slip through silently.
+function outputDir(argv) {
+  for (let i = 0; i < argv.length; i++) {
+    const arg = argv[i];
+    if (arg === "--out" || arg === "--output-dir") {
+      const next = argv[i + 1];
+      if (next !== undefined && next.trim() !== "") return next.trim();
+    }
+    if (arg.startsWith("--out=") || arg.startsWith("--output-dir=")) {
+      const value = arg.slice(arg.indexOf("=") + 1).trim();
+      if (value !== "") return value;
+    }
+    // A bare positional argument is the output directory itself.
+    if (!arg.startsWith("--")) {
+      const value = arg.trim();
+      if (value !== "") return value;
+    }
+  }
+  for (const name of ["MAKEFUN_OUTPUT_DIR", "OUTPUT_DIR"]) {
+    const value = (process.env[name] ?? "").trim();
+    if (value !== "") return value;
+  }
+  return "/output";
+}
+
+export function writeEntry(line, argv = process.argv.slice(2)) {
+  const problems = gateProblems(line);
+  if (problems.length > 0) {
+    throw new Error(`entry line fails the gate: ${problems.join("; ")}`);
+  }
+  const dir = outputDir(argv);
+  mkdirSync(dir, { recursive: true });
+  const target = join(dir, "entry.txt");
+  writeFileSync(target, line, "utf8");
   const back = readFileSync(target, "utf8");
-  if (back !== valid) {
+  if (back !== line) {
     throw new Error("read-back mismatch: entry.txt does not equal the line");
   }
-  return Buffer.byteLength(valid, "utf8");
+  return target;
 }
 
-const isMain = process.argv[1] != null &&
-  import.meta.url === new URL(`file://${process.argv[1]}`).href;
+// Run only when invoked directly (node main.ts), never when imported.
+// realpathSync on both sides so a symlinked invocation still counts;
+// if that lookup fails, fall back to matching the script name.
+function isDirectRun() {
+  const script = process.argv[1];
+  if (!script) return false;
+  try {
+    return realpathSync(script) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return script.endsWith("main.ts");
+  }
+}
 
-if (isMain) {
-  const dir = process.argv[2] ?? DEFAULT_OUTPUT_DIR;
-  writeExcuse(MEETING_EXCUSE, dir);
-  process.stdout.write(MEETING_EXCUSE);
+if (isDirectRun()) {
+  const target = writeEntry(ENTRY_LINE);
+  console.log(`wrote ${[...ENTRY_LINE].length} characters to ${target}`);
 }
